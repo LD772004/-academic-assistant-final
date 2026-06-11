@@ -1,0 +1,26 @@
+{
+  "name": "academic-assistant-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx ts-node-esm src/server.ts",
+    "build": "tsc -p .",
+    "start": "node dist/server.js",
+    "test:integration": "node --experimental-vm-modules --loader ts-node/esm src/tests/api.integration.test.ts",
+    "test:api": "node scripts/api_test.js"
+  },
+  "dependencies": {
+    "axios": "^1.4.0",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "hardhat": "^2.17.0",
+    "viem": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.25",
+    "@types/node": "^20.19.41",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.2"
+  }
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Assistant — Espace Étudiant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Syne+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-diamond"></div>
+        <span class="logo-text">Academic<strong>Assistant</strong></span>
+      </div>
+      <nav class="nav-tabs">
+        <button class="tab active" data-tab="feed">Annonces</button>
+        <button class="tab" data-tab="verify">Vérifier doc</button>
+        <button class="tab" data-tab="chat">Assistant IA</button>
+      </nav>
+      <button class="wallet-btn" id="walletBtn">Connecter wallet</button>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ── FEED TAB ── -->
+    <section class="tab-panel active" id="tab-feed">
+      <div class="panel-header">
+        <h1>Annonces de cours</h1>
+        <div class="header-controls">
+          <input type="text" id="groupFilter" class="filter-input" placeholder="Groupe (ex. MF1)" value="MF1" />
+          <button class="btn btn-outline" id="refreshFeedBtn">↺</button>
+        </div>
+      </div>
+      <div id="feedList" class="feed-list">
+        <div class="loading">Chargement des annonces…</div>
+      </div>
+    </section>
+
+    <!-- ── VERIFY DOC TAB ── -->
+    <section class="tab-panel" id="tab-verify">
+      <div class="panel-header">
+        <h1>Vérifier un document</h1>
+        <p class="subtitle">Glissez un fichier pour vérifier son intégrité via la blockchain.</p>
+      </div>
+
+      <div class="verify-card">
+        <div class="file-drop" id="verifyDrop">
+          <input type="file" id="verifyFile" class="file-input" />
+          <div class="file-drop-inner" id="verifyDropInner">
+            <span class="file-icon">🔍</span>
+            <span class="file-label">Glissez un fichier ou <u>parcourir</u></span>
+            <span class="file-selected" id="verifySelected"></span>
+          </div>
+        </div>
+
+        <div id="verifyHashDisplay" class="hash-display" hidden>
+          <span class="hash-label">SHA-256 calculé</span>
+          <span class="hash-value" id="verifyHashValue"></span>
+        </div>
+
+        <div class="verify-actions">
+          <button class="btn btn-primary" id="verifyBtn" disabled>
+            ⛓ Vérifier on-chain
+          </button>
+        </div>
+
+        <div id="verifyResult" class="verify-result" hidden></div>
+      </div>
+    </section>
+
+    <!-- ── CHAT TAB ── -->
+    <section class="tab-panel" id="tab-chat">
+      <div class="panel-header">
+        <h1>Posez votre question</h1>
+        <p class="subtitle">L'assistant IA répond en utilisant le contexte des annonces publiées.</p>
+      </div>
+
+      <div class="chat-container">
+        <div id="chatMessages" class="chat-messages">
+          <div class="chat-intro">
+            <div class="intro-icon">🎓</div>
+            <p>Bonjour ! Je suis votre assistant académique. Posez-moi une question sur vos cours ou annonces.</p>
+          </div>
+        </div>
+
+        <form id="chatForm" class="chat-input-row">
+          <input type="text" id="groupInput" class="group-tag" value="MF1" placeholder="Groupe" />
+          <input type="text" id="questionInput" class="chat-input" placeholder="Votre question…" autocomplete="off" />
+          <button type="submit" class="btn btn-send" id="sendBtn">Envoyer →</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>Academic Assistant · Étudiant</span>
+    <span id="walletAddress" class="wallet-addr"></span>
+    <span id="netDot" class="net-dot"></span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

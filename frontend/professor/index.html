@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Assistant — Espace Professeur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grain"></div>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-block"></span>
+        <span class="logo-text">Academic<em>Assistant</em></span>
+      </div>
+      <nav class="nav-tabs">
+        <button class="tab active" data-tab="publish">Publier</button>
+        <button class="tab" data-tab="documents">Documents</button>
+        <button class="tab" data-tab="list">Annonces</button>
+      </nav>
+      <div class="role-badge">Professeur</div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ── PUBLISH TAB ── -->
+    <section class="tab-panel active" id="tab-publish">
+      <div class="panel-header">
+        <h1>Nouvelle Annonce</h1>
+        <p class="subtitle">Publiez une annonce sur la blockchain. Elle sera horodatée et immuable.</p>
+      </div>
+
+      <form id="publishForm" class="form-card" novalidate>
+        <div class="field">
+          <label for="content">Contenu <span class="counter" id="contentCounter">0/32</span></label>
+          <input type="text" id="content" name="content" placeholder="Texte de l'annonce (max 32 octets)" maxlength="32" required autocomplete="off" />
+          <span class="field-hint">Limité à 32 octets — format bytes32 on-chain</span>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="category">Catégorie</label>
+            <select id="category" name="category" required>
+              <option value="">— choisir —</option>
+              <option value="exam">Examen</option>
+              <option value="cours">Cours</option>
+              <option value="td">TD</option>
+              <option value="projet">Projet</option>
+              <option value="général">Général</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="targetGroup">Groupe cible</label>
+            <input type="text" id="targetGroup" name="targetGroup" value="MF1" placeholder="ex. MF1" required />
+          </div>
+          <div class="field">
+            <label for="senderIndex">Compte (index)</label>
+            <input type="number" id="senderIndex" name="senderIndex" value="1" min="0" max="19" />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="publishBtn">
+            <span class="btn-icon">⛓</span>
+            <span class="btn-label">Publier on-chain</span>
+          </button>
+        </div>
+      </form>
+
+      <div id="publishResult" class="result-box" hidden></div>
+    </section>
+
+    <!-- ── DOCUMENTS TAB ── -->
+    <section class="tab-panel" id="tab-documents">
+      <div class="panel-header">
+        <h1>Déposer un Document</h1>
+        <p class="subtitle">Enregistrez le hash SHA-256 d'un fichier sur la blockchain.</p>
+      </div>
+
+      <form id="docForm" class="form-card" novalidate>
+        <div class="field">
+          <label for="docFile">Fichier</label>
+          <div class="file-drop" id="fileDrop">
+            <input type="file" id="docFile" class="file-input" />
+            <div class="file-drop-inner">
+              <span class="file-icon">📄</span>
+              <span class="file-label">Glissez un fichier ici ou <u>parcourir</u></span>
+              <span class="file-selected" id="fileSelected"></span>
+            </div>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="docGroup">Groupe cible</label>
+            <input type="text" id="docGroup" value="MF1" required />
+          </div>
+          <div class="field">
+            <label for="docSenderIndex">Compte (index)</label>
+            <input type="number" id="docSenderIndex" value="1" min="0" max="19" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="docBtn">
+            <span class="btn-icon">📎</span>
+            <span class="btn-label">Enregistrer le hash</span>
+          </button>
+        </div>
+      </form>
+      <div id="docResult" class="result-box" hidden></div>
+    </section>
+
+    <!-- ── LIST TAB ── -->
+    <section class="tab-panel" id="tab-list">
+      <div class="panel-header">
+        <h1>Annonces publiées</h1>
+        <div class="list-controls">
+          <input type="text" id="filterGroup" placeholder="Filtrer par groupe…" class="filter-input" />
+          <button class="btn btn-ghost" id="refreshBtn">↺ Actualiser</button>
+        </div>
+      </div>
+      <div id="announcements" class="announcement-grid">
+        <div class="empty-state">Chargement…</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>Academic Assistant · Hardhat + viem · Blockchain locale</span>
+    <span id="networkStatus" class="network-dot"></span>
+  </footer>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
