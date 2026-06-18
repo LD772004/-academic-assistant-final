@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Academic Assistant Décentralisé
 
 Plateforme de communication académique immuable combinant **smart contracts Solidity**, **backend Node.js/TypeScript**, et **agent IA RAG** pour garantir l'intégrité des annonces et automatiser les réponses aux étudiants.
@@ -238,3 +239,6 @@ taskkill /PID <PID> /F
 ```bash
 lsof -ti:3001 | xargs kill -9
 ```
+=======
+# -academic-assistant-final
+>>>>>>> e77e192c7c5df0efb1c09b76cfab3cfdc532c046
